@@ -1,0 +1,647 @@
+{
+  "key": "fortinet_fortigate::asim#network::__mapping__",
+  "sourcetype": "fortinet_fortigate",
+  "dest_format": "asim#network::__mapping__",
+  "score": 100,
+  "part": "mapping",
+  "author": "unknown",
+  "build": 1049,
+  "updated_at": "2026-12-01T08:06:06.364Z",
+  "functions": [
+    {
+      "id": "eval",
+      "description": "Alias Copilot/schematizer OCSF-style fields to canonical names",
+      "conf": {
+        "add": [
+          {
+            "name": "src_ip",
+            "value": "src_ip || source__ip || client__ip || srcaddr || srcip || id_orig_h || src"
+          },
+          {
+            "name": "dest_ip",
+            "value": "dest_ip || dst_ip || destination__ip || server__ip || dstaddr || dstip || id_resp_h || dst"
+          },
+          {
+            "name": "src_port",
+            "value": "src_port || source__port || spt || srcport || sport || id_orig_p"
+          },
+          {
+            "name": "dest_port",
+            "value": "dest_port || dst_port || destination__port || dpt || dstport || dport || id_resp_p"
+          },
+          {
+            "name": "protocol",
+            "value": "protocol || transport || network__transport || proto"
+          },
+          {
+            "name": "transport",
+            "value": "transport || protocol || network__transport || proto"
+          },
+          {
+            "name": "action",
+            "value": "action || event__outcome || act"
+          },
+          {
+            "name": "application",
+            "value": "application || app || network__application || service"
+          },
+          {
+            "name": "bytes_in",
+            "value": "bytes_in || destination__bytes || rcvd_bytes || rcvdbyte || bytes_received || received_bytes || rcvd_octets || resp_bytes"
+          },
+          {
+            "name": "bytes_out",
+            "value": "bytes_out || source__bytes || sent_bytes || sentbyte || bytes_sent || sent_octets || orig_bytes"
+          },
+          {
+            "name": "packets_in",
+            "value": "packets_in || destination__packets || rcvd_pkts || rcvdpkt || resp_pkts"
+          },
+          {
+            "name": "packets_out",
+            "value": "packets_out || source__packets || sent_pkts || sentpkt || orig_pkts"
+          },
+          {
+            "name": "session_id",
+            "value": "session_id || uid || sessionid || session__id"
+          },
+          {
+            "name": "community_id",
+            "value": "community_id || network__community_id || communityid"
+          },
+          {
+            "name": "duration",
+            "value": "duration || event__duration"
+          },
+          {
+            "name": "rule_name",
+            "value": "rule_name || rule__name || policy_name || policyname"
+          },
+          {
+            "name": "src_zone",
+            "value": "src_zone || observer__ingress__zone"
+          },
+          {
+            "name": "dest_zone",
+            "value": "dest_zone || dst_zone || observer__egress__zone || observer__egress_zone"
+          },
+          {
+            "name": "host",
+            "value": "host || observer__hostname || hostname || device_hostname || device_name || dvchost || devname"
+          },
+          {
+            "name": "origin_ip",
+            "value": "origin_ip || origin || orig"
+          },
+          {
+            "name": "device_ip",
+            "value": "device_ip || dvc"
+          },
+          {
+            "name": "log_time",
+            "value": "log_time || generated_time || receive_time || start_time || event__created || timestamp || event__start || time || event_time || datetime || logtime"
+          },
+          {
+            "name": "request_method",
+            "value": "request_method || method || http_method || httpmethod || requestmethod || cs_method || verb || http_verb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval",
+      "description": "Set device vendor/product/version",
+      "conf": {
+        "add": [
+          {
+            "name": "vendor",
+            "value": "'Fortinet'"
+          },
+          {
+            "name": "product",
+            "value": "'FortiGate'"
+          },
+          {
+            "name": "version",
+            "value": "'7.x'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval",
+      "description": "Map canonical fields → Microsoft Sentinel ASIM",
+      "conf": {
+        "add": [
+          {
+            "name": "TimeGenerated",
+            "value": "((typeof log_time != 'undefined' && log_time) ? (/^\\d{13}(\\.\\d+)?$/.test(String(log_time)) ? new Date(Number(log_time)).toISOString() : /^\\d{10}(\\.\\d+)?$/.test(String(log_time)) ? new Date(Number(log_time)*1000).toISOString() : new Date(log_time).toISOString()) : new Date(_time ? _time*1000 : Date.now()).toISOString()) != null && !/^(?:|-|undefined|null)$/.test(String((typeof log_time != 'undefined' && log_time) ? (/^\\d{13}(\\.\\d+)?$/.test(String(log_time)) ? new Date(Number(log_time)).toISOString() : /^\\d{10}(\\.\\d+)?$/.test(String(log_time)) ? new Date(Number(log_time)*1000).toISOString() : new Date(log_time).toISOString()) : new Date(_time ? _time*1000 : Date.now()).toISOString())) ? ((typeof log_time != 'undefined' && log_time) ? (/^\\d{13}(\\.\\d+)?$/.test(String(log_time)) ? new Date(Number(log_time)).toISOString() : /^\\d{10}(\\.\\d+)?$/.test(String(log_time)) ? new Date(Number(log_time)*1000).toISOString() : new Date(log_time).toISOString()) : new Date(_time ? _time*1000 : Date.now()).toISOString()) : undefined"
+          },
+          {
+            "name": "EventType",
+            "value": "('NetworkConnection') != null && !/^(?:|-|undefined|null)$/.test(String('NetworkConnection')) ? ('NetworkConnection') : undefined"
+          },
+          {
+            "name": "EventSchema",
+            "value": "('NetworkSession') != null && !/^(?:|-|undefined|null)$/.test(String('NetworkSession')) ? ('NetworkSession') : undefined"
+          },
+          {
+            "name": "EventSchemaVersion",
+            "value": "('0.2.6') != null && !/^(?:|-|undefined|null)$/.test(String('0.2.6')) ? ('0.2.6') : undefined"
+          },
+          {
+            "name": "EventResult",
+            "value": "(/deny|drop|block|fail|denied/i.test(String(action)) ? 'Failure' : 'Success') != null && !/^(?:|-|undefined|null)$/.test(String(/deny|drop|block|fail|denied/i.test(String(action)) ? 'Failure' : 'Success')) ? (/deny|drop|block|fail|denied/i.test(String(action)) ? 'Failure' : 'Success') : undefined"
+          },
+          {
+            "name": "EventSeverity",
+            "value": "(severity != null && Number(severity) <= 2 ? 'High' : Number(severity) <= 4 ? 'Medium' : 'Low') != null && !/^(?:|-|undefined|null)$/.test(String(severity != null && Number(severity) <= 2 ? 'High' : Number(severity) <= 4 ? 'Medium' : 'Low')) ? (severity != null && Number(severity) <= 2 ? 'High' : Number(severity) <= 4 ? 'Medium' : 'Low') : undefined"
+          },
+          {
+            "name": "DvcAction",
+            "value": "(action) != null && !/^(?:|-|undefined|null)$/.test(String(action)) ? (action) : undefined"
+          },
+          {
+            "name": "SrcIpAddr",
+            "value": "(src_ip) != null && !/^(?:|-|undefined|null)$/.test(String(src_ip)) ? (src_ip) : undefined"
+          },
+          {
+            "name": "SrcPortNumber",
+            "value": "(src_port) != null && !/^(?:|-|undefined|null)$/.test(String(src_port)) ? Number(src_port) : undefined"
+          },
+          {
+            "name": "DstIpAddr",
+            "value": "(dest_ip) != null && !/^(?:|-|undefined|null)$/.test(String(dest_ip)) ? (dest_ip) : undefined"
+          },
+          {
+            "name": "DstPortNumber",
+            "value": "(dest_port) != null && !/^(?:|-|undefined|null)$/.test(String(dest_port)) ? Number(dest_port) : undefined"
+          },
+          {
+            "name": "NetworkProtocol",
+            "value": "(transport || protocol) != null && !/^(?:|-|undefined|null)$/.test(String(transport || protocol)) ? (transport || protocol) : undefined"
+          },
+          {
+            "name": "SrcBytes",
+            "value": "(bytes_out) != null && !/^(?:|-|undefined|null)$/.test(String(bytes_out)) ? Number(bytes_out) : undefined"
+          },
+          {
+            "name": "DstBytes",
+            "value": "(bytes_in) != null && !/^(?:|-|undefined|null)$/.test(String(bytes_in)) ? Number(bytes_in) : undefined"
+          },
+          {
+            "name": "SrcUsername",
+            "value": "(user) != null && !/^(?:|-|undefined|null)$/.test(String(user)) ? (user) : undefined"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval",
+      "description": "Map (cont. 16)",
+      "conf": {
+        "add": [
+          {
+            "name": "Dvc",
+            "value": "(host) != null && !/^(?:|-|undefined|null)$/.test(String(host)) ? (host) : undefined"
+          },
+          {
+            "name": "EventProduct",
+            "value": "(product) != null && !/^(?:|-|undefined|null)$/.test(String(product)) ? (product) : undefined"
+          },
+          {
+            "name": "EventVendor",
+            "value": "(vendor) != null && !/^(?:|-|undefined|null)$/.test(String(vendor)) ? (vendor) : undefined"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval",
+      "description": "Set sourcetype + _time",
+      "conf": {
+        "add": [
+          {
+            "name": "sourcetype",
+            "value": "'fortinet_fortigate'"
+          },
+          {
+            "name": "_time",
+            "value": "(log_time) && (/^\\d{13}$/.test(String(log_time)) ? Number(log_time) : /^\\d{10}$/.test(String(log_time)) ? Number(log_time) * 1000 : /^\\d{13}\\.\\d+$/.test(String(log_time)) ? Number(log_time) : /^\\d{10}\\.\\d+$/.test(String(log_time)) ? Number(log_time) * 1000 : /^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/.test(String(log_time)) ? (new Date(String(log_time).replace(/^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/, '$1 $2 ' + (new Date().getFullYear()) + ' $3')).getTime() > new Date().getTime() + 86400000 ? new Date(String(log_time).replace(/^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/, '$1 $2 ' + (new Date().getFullYear() - 1) + ' $3')).getTime() : new Date(String(log_time).replace(/^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/, '$1 $2 ' + (new Date().getFullYear()) + ' $3')).getTime()) : new Date(String(log_time).replace(/^(\\d{1,2})\\/([A-Za-z]{3})\\/(\\d{4}):(\\d{2}:\\d{2}:\\d{2})\\s*([+-]\\d{4})?$/, '$2 $1 $3 $4 $5')).getTime()) ? (/^\\d{13}$/.test(String(log_time)) ? Number(log_time) : /^\\d{10}$/.test(String(log_time)) ? Number(log_time) * 1000 : /^\\d{13}\\.\\d+$/.test(String(log_time)) ? Number(log_time) : /^\\d{10}\\.\\d+$/.test(String(log_time)) ? Number(log_time) * 1000 : /^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/.test(String(log_time)) ? (new Date(String(log_time).replace(/^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/, '$1 $2 ' + (new Date().getFullYear()) + ' $3')).getTime() > new Date().getTime() + 86400000 ? new Date(String(log_time).replace(/^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/, '$1 $2 ' + (new Date().getFullYear() - 1) + ' $3')).getTime() : new Date(String(log_time).replace(/^([A-Za-z]{3})\\s+(\\d{1,2})\\s+(\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?)$/, '$1 $2 ' + (new Date().getFullYear()) + ' $3')).getTime()) : new Date(String(log_time).replace(/^(\\d{1,2})\\/([A-Za-z]{3})\\/(\\d{4}):(\\d{2}:\\d{2}:\\d{2})\\s*([+-]\\d{4})?$/, '$2 $1 $3 $4 $5')).getTime()) / 1000 : _time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval",
+      "filter": "true",
+      "description": "Cast Sentinel columns to their DCR stream types",
+      "conf": {
+        "add": [
+          {
+            "name": "DstBytes",
+            "value": "DstBytes == null ? DstBytes : (String(DstBytes).trim() === '' || !Number.isFinite(Number(DstBytes))) ? null : Math.trunc(Number(DstBytes))"
+          },
+          {
+            "name": "DstIpAddr",
+            "value": "DstIpAddr == null || typeof DstIpAddr == 'string' ? DstIpAddr : typeof DstIpAddr == 'object' ? JSON.stringify(DstIpAddr) : String(DstIpAddr)"
+          },
+          {
+            "name": "DstPortNumber",
+            "value": "DstPortNumber == null ? DstPortNumber : (String(DstPortNumber).trim() === '' || !Number.isFinite(Number(DstPortNumber))) ? null : Math.trunc(Number(DstPortNumber))"
+          },
+          {
+            "name": "Dvc",
+            "value": "Dvc == null || typeof Dvc == 'string' ? Dvc : typeof Dvc == 'object' ? JSON.stringify(Dvc) : String(Dvc)"
+          },
+          {
+            "name": "DvcAction",
+            "value": "DvcAction == null || typeof DvcAction == 'string' ? DvcAction : typeof DvcAction == 'object' ? JSON.stringify(DvcAction) : String(DvcAction)"
+          },
+          {
+            "name": "EventProduct",
+            "value": "EventProduct == null || typeof EventProduct == 'string' ? EventProduct : typeof EventProduct == 'object' ? JSON.stringify(EventProduct) : String(EventProduct)"
+          },
+          {
+            "name": "EventResult",
+            "value": "EventResult == null || typeof EventResult == 'string' ? EventResult : typeof EventResult == 'object' ? JSON.stringify(EventResult) : String(EventResult)"
+          },
+          {
+            "name": "EventSchemaVersion",
+            "value": "EventSchemaVersion == null || typeof EventSchemaVersion == 'string' ? EventSchemaVersion : typeof EventSchemaVersion == 'object' ? JSON.stringify(EventSchemaVersion) : String(EventSchemaVersion)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eval",
+      "filter": "true",
+      "description": "Cast Sentinel columns (cont. 9)",
+      "conf": {
+        "add": [
+          {
+            "name": "EventSeverity",
+            "value": "EventSeverity == null || typeof EventSeverity == 'string' ? EventSeverity : typeof EventSeverity == 'object' ? JSON.stringify(EventSeverity) : String(EventSeverity)"
+          },
+          {
+            "name": "EventType",
+            "value": "EventType == null || typeof EventType == 'string' ? EventType : typeof EventType == 'object' ? JSON.stringify(EventType) : String(EventType)"
+          },
+          {
+            "name": "EventVendor",
+            "value": "EventVendor == null || typeof EventVendor == 'string' ? EventVendor : typeof EventVendor == 'object' ? JSON.stringify(EventVendor) : String(EventVendor)"
+          },
+          {
+            "name": "NetworkProtocol",
+            "value": "NetworkProtocol == null || typeof NetworkProtocol == 'string' ? NetworkProtocol : typeof NetworkProtocol == 'object' ? JSON.stringify(NetworkProtocol) : String(NetworkProtocol)"
+          },
+          {
+            "name": "SrcBytes",
+            "value": "SrcBytes == null ? SrcBytes : (String(SrcBytes).trim() === '' || !Number.isFinite(Number(SrcBytes))) ? null : Math.trunc(Number(SrcBytes))"
+          },
+          {
+            "name": "SrcIpAddr",
+            "value": "SrcIpAddr == null || typeof SrcIpAddr == 'string' ? SrcIpAddr : typeof SrcIpAddr == 'object' ? JSON.stringify(SrcIpAddr) : String(SrcIpAddr)"
+          },
+          {
+            "name": "SrcPortNumber",
+            "value": "SrcPortNumber == null ? SrcPortNumber : (String(SrcPortNumber).trim() === '' || !Number.isFinite(Number(SrcPortNumber))) ? null : Math.trunc(Number(SrcPortNumber))"
+          },
+          {
+            "name": "SrcUsername",
+            "value": "SrcUsername == null || typeof SrcUsername == 'string' ? SrcUsername : typeof SrcUsername == 'object' ? JSON.stringify(SrcUsername) : String(SrcUsername)"
+          }
+        ]
+      }
+    }
+  ],
+  "recipe": {
+    "fingerprint": {
+      "format": "kvp",
+      "keys": [
+        "action",
+        "app",
+        "appcat",
+        "craction",
+        "crlevel",
+        "crscore",
+        "date",
+        "devid",
+        "devname",
+        "devtype",
+        "dstcountry",
+        "dstdevtype",
+        "dsthwvendor",
+        "dstintf",
+        "dstintfrole",
+        "dstip",
+        "dstmac",
+        "dstosname",
+        "dstport",
+        "dstserver",
+        "dstswversion",
+        "dstunauthuser",
+        "dstunauthusersource",
+        "duration",
+        "eventtime",
+        "lanin",
+        "lanout",
+        "level",
+        "logid",
+        "masterdstmac",
+        "mastersrcmac",
+        "osname",
+        "policyid",
+        "policyname",
+        "policytype",
+        "poluuid",
+        "proto",
+        "rcvdbyte",
+        "rcvddelta",
+        "rcvdpkt",
+        "sentbyte",
+        "sentdelta",
+        "sentpkt",
+        "service",
+        "sessionid",
+        "srccountry",
+        "srchwvendor",
+        "srcintf",
+        "srcintfrole",
+        "srcip",
+        "srcmac",
+        "srcname",
+        "srcport",
+        "srcserver",
+        "srcswversion",
+        "subtype",
+        "time",
+        "trandisp",
+        "tranip",
+        "tranport",
+        "transip",
+        "transport",
+        "type",
+        "tz",
+        "unauthuser",
+        "unauthusersource",
+        "vd",
+        "wanin",
+        "wanout"
+      ]
+    }
+  },
+  "report": null,
+  "wireFormat": "kvp",
+  "functionsHash": "f7fd4ce8997k",
+  "evidence": {
+    "score": 100,
+    "scoreSource": "stage-mapping",
+    "real": true,
+    "band": "good",
+    "sampleFp": {
+      "format": "kvp",
+      "keys": [
+        "action",
+        "app",
+        "appcat",
+        "craction",
+        "crlevel",
+        "crscore",
+        "date",
+        "devid",
+        "devname",
+        "devtype",
+        "dstcountry",
+        "dstdevtype",
+        "dsthwvendor",
+        "dstintf",
+        "dstintfrole",
+        "dstip",
+        "dstmac",
+        "dstosname",
+        "dstport",
+        "dstserver",
+        "dstswversion",
+        "dstunauthuser",
+        "dstunauthusersource",
+        "duration",
+        "eventtime",
+        "lanin",
+        "lanout",
+        "level",
+        "logid",
+        "masterdstmac",
+        "mastersrcmac",
+        "osname",
+        "policyid",
+        "policyname",
+        "policytype",
+        "poluuid",
+        "proto",
+        "rcvdbyte",
+        "rcvddelta",
+        "rcvdpkt",
+        "sentbyte",
+        "sentdelta",
+        "sentpkt",
+        "service",
+        "sessionid",
+        "srccountry",
+        "srchwvendor",
+        "srcintf",
+        "srcintfrole",
+        "srcip",
+        "srcmac",
+        "srcname",
+        "srcport",
+        "srcserver",
+        "srcswversion",
+        "subtype",
+        "time",
+        "trandisp",
+        "tranip",
+        "tranport",
+        "transip",
+        "transport",
+        "type",
+        "tz",
+        "unauthuser",
+        "unauthusersource",
+        "vd",
+        "wanin",
+        "wanout"
+      ]
+    },
+    "sampleEventCount": 20,
+    "denominatorSize": 128,
+    "sampleTier": "vendor",
+    "syntheticCount": 0,
+    "sparse": false,
+    "capsApplied": [],
+    "build": 1049,
+    "at": "2026-12-01T08:06:05.930Z"
+  },
+  "observations": [
+    {
+      "score": 100,
+      "scoreSource": "holdout-emulated",
+      "real": true,
+      "band": "good",
+      "sampleFp": {
+        "format": "kvp",
+        "keys": [
+          "action",
+          "app",
+          "appact",
+          "appcat",
+          "appid",
+          "applist",
+          "apprisk",
+          "countapp",
+          "craction",
+          "crlevel",
+          "crscore",
+          "date",
+          "devid",
+          "devname",
+          "devtype",
+          "dstcountry",
+          "dstintf",
+          "dstintfrole",
+          "dstip",
+          "dstport",
+          "duration",
+          "eventtime",
+          "level",
+          "logid",
+          "mastersrcmac",
+          "osname",
+          "osversion",
+          "policyid",
+          "policytype",
+          "poluuid",
+          "proto",
+          "rcvdbyte",
+          "rcvdpkt",
+          "sentbyte",
+          "sentpkt",
+          "service",
+          "sessionid",
+          "srccountry",
+          "srcintf",
+          "srcintfrole",
+          "srcip",
+          "srcmac",
+          "srcport",
+          "subtype",
+          "time",
+          "trandisp",
+          "transip",
+          "transport",
+          "type",
+          "utmaction",
+          "vd"
+        ]
+      },
+      "sampleEventCount": 19,
+      "denominatorSize": 78,
+      "sampleTier": "vendor",
+      "syntheticCount": 0,
+      "sparse": false,
+      "capsApplied": [],
+      "build": 1049,
+      "at": "2026-12-01T08:06:06.044Z",
+      "recordedScore": 100
+    },
+    {
+      "score": 100,
+      "scoreSource": "holdout-emulated",
+      "real": true,
+      "band": "good",
+      "sampleFp": {
+        "format": "kvp",
+        "keys": [
+          "action",
+          "app",
+          "appcat",
+          "craction",
+          "crlevel",
+          "crscore",
+          "date",
+          "devid",
+          "devname",
+          "devtype",
+          "dstcountry",
+          "dstdevtype",
+          "dsthwvendor",
+          "dstintf",
+          "dstintfrole",
+          "dstip",
+          "dstmac",
+          "dstosname",
+          "dstport",
+          "dstserver",
+          "dstswversion",
+          "dstunauthuser",
+          "dstunauthusersource",
+          "duration",
+          "eventtime",
+          "lanin",
+          "lanout",
+          "level",
+          "logid",
+          "masterdstmac",
+          "mastersrcmac",
+          "osname",
+          "policyid",
+          "policyname",
+          "policytype",
+          "poluuid",
+          "proto",
+          "rcvdbyte",
+          "rcvddelta",
+          "rcvdpkt",
+          "sentbyte",
+          "sentdelta",
+          "sentpkt",
+          "service",
+          "sessionid",
+          "srccountry",
+          "srchwvendor",
+          "srcintf",
+          "srcintfrole",
+          "srcip",
+          "srcmac",
+          "srcname",
+          "srcport",
+          "srcserver",
+          "srcswversion",
+          "subtype",
+          "time",
+          "trandisp",
+          "tranip",
+          "tranport",
+          "transip",
+          "transport",
+          "type",
+          "tz",
+          "unauthuser",
+          "unauthusersource",
+          "vd",
+          "wanin",
+          "wanout"
+        ]
+      },
+      "sampleEventCount": 20,
+      "denominatorSize": 128,
+      "sampleTier": "vendor",
+      "syntheticCount": 0,
+      "sparse": false,
+      "capsApplied": [],
+      "build": 1049,
+      "at": "2026-12-01T08:06:06.045Z",
+      "recordedScore": 100
+    }
+  ]
+}
